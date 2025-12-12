@@ -1,6 +1,6 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
-#include <Servo.h>
+#include <ESP32Servo.h>
 
 // Konfigurasi WiFi
 const char* ssid = "hanz";
@@ -30,7 +30,7 @@ void setup() {
   pinMode(echoPin, INPUT);
   pinMode(buzzerPin, OUTPUT);
   servo.attach(servoPin);
-
+  digitalWrite(buzzerPin, HIGH);
   // Koneksi WiFi
   WiFi.begin(ssid, password);
   while (WiFi.status() != WL_CONNECTED) {
@@ -59,9 +59,9 @@ void loop() {
   if (distance < paketThreshold) {
     // Paket terdeteksi
     servo.write(90); // kunci box
-    digitalWrite(buzzerPin, HIGH);
-    delay(1000);
     digitalWrite(buzzerPin, LOW);
+    delay(1000);
+    digitalWrite(buzzerPin, HIGH);
 
     // Kirim notifikasi ke Telegram
     sendTelegramMessage("📦 Paket telah diterima dan box terkunci.");
